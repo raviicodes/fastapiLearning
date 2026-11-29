@@ -2,10 +2,12 @@
 from typing import Annotated
 
 from fastapi import APIRouter
-from fastapi.params import Query
+from fastapi.params import Depends, Query
+from sqlalchemy.orm import Session
 
+from app.db.database import get_db
 from app.schema.user import userRequestschema, usersResponseSchema
-from app.db.user import users
+
 
 
 user_router = APIRouter(prefix="/users", tags=["users"])
@@ -19,14 +21,10 @@ async def hello_user(user_name:str):
 async def register_user(user: userRequestschema):
     return {"message": "User registered successfully", "user": user}
 
-@user_router.get("/",response_model=usersResponseSchema)
-async def get_users(page: Annotated[int, Query(ge=1, le=3)], page_size: Annotated[int, Query(ge=5,le=15)]= 5 ):
-    start_index= (page-1)*page_size
-    end_index= start_index+page_size-1
-    total_pages = (len(users)+page_size-1)//page_size
-    total_users =len(users)
-    return {"message": "User retrived succesfully", "users": users[start_index:end_index+1], "total_pages": total_pages,"total_users":total_users,"current_page": page}
-
+@user_router.get("/",response_model=usersResponseSchema|str)
+async def get_users(page: Annotated[int, Query(ge=1, le=3)], page_size: Annotated[int, Query(ge=5,le=15)]= 5 , db:Session= Depends(get_db)):
+   print(db," session printend")
+   return "get_userrouter"
 
 
 
