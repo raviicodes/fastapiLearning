@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 import logging
 
 from app.core.exception import ConflictException, NotFoundException
-from app.deps import get_session
+from app.db.sessiondeps import get_session
 from app.schema.user import userRequestschema, usersResponseSchema
 
 logger = logging.getLogger(__name__)
@@ -33,7 +33,7 @@ async def health_check(db:Session = Depends(get_session)):
     return {"status": "healthy"}  
 
 @user_router.get("/{id}")
-async def get_user_by_id(id:int, db:Session = Depends(get_session)):
+async def get_user_by_id(id:int, db:Session=Depends(get_session)):
     logger.info(f"Fetching user with ID: {id}")
     user =find_user(id)
     if user is None:

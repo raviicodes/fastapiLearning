@@ -4,7 +4,9 @@
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-import logging
+import app.models.users
+
+from app.db.db import Base
 
 
 async def lifespan(app: "FastAPI"):
@@ -22,6 +24,9 @@ async def lifespan(app: "FastAPI"):
     )
     app.state.engine = engine
     app.state.session_factory = sessionmaker(bind=engine,expire_on_commit=False)
+    print(Base.metadata.tables.keys())
+    Base.metadata.schema='APP_CATALOG'
+    Base.metadata.create_all(bind=engine)
     yield
 
     engine.dispose()
