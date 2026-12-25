@@ -4,7 +4,7 @@
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-import app.models.users
+from app.models import proudct,category,users
 
 from app.db.db import Base
 
