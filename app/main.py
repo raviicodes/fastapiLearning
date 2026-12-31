@@ -13,10 +13,8 @@ from app.routers.product import product_router
 
 def create_app()->FastAPI:
     settings= Settings()
-    # logging.basicConfig(level=settings.log_level, format ="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
-    setup_logging(settings.log_level)
     app = FastAPI(title="PULSEDESK",lifespan=lifespan)
-    app.state.settings=settings
+    app.state.settings=settings   
     app.include_router(user_router)
     app.include_router(product_router)
     app.add_middleware(TimeLoggingMiddleware)

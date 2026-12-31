@@ -24,7 +24,6 @@ async def lifespan(app: "FastAPI"):
     )
     app.state.engine = engine
     app.state.session_factory = sessionmaker(bind=engine,expire_on_commit=False)
-    print(Base.metadata.tables.keys())
     Base.metadata.schema='APP_CATALOG'
     Base.metadata.create_all(bind=engine)
     yield

@@ -2,10 +2,14 @@
 from pydantic import BaseModel
 
 
-class ProuctResponse(BaseModel):
+class ProuctDetails(BaseModel):
     product_id:int
     product_name:str
-    product_category:str
+    category:str|None=None
     category_id:int
 
-    
+class ProductResponse(BaseModel):
+    message:str="OK"
+    data:list[ProuctDetails]
+    total_pages:int
+    total_product:int

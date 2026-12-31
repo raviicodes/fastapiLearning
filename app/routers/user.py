@@ -29,6 +29,7 @@ async def get_users(page: int=Query(ge=1), page_size: int = Query(ge=5,le=15) , 
 
 @user_router.get("/health")
 async def health_check(db:Session = Depends(get_session)):
+    print("hii;lks;lkds;ls")
     logger.info("Inside health check")
     return {"status": "healthy"}  
 
